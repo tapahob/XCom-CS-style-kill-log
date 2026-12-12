@@ -1,9 +1,16 @@
 # Kill Log
 
-> [!IMPORTANT]
-> **Kill Log requires an engine patch.** Installing the mod folder alone on a stock engine will not display the feed. Use a build that already includes the Kill Log patch, or [apply the matching source patch and rebuild the engine](#building-engine-support) before installing the mod.
-
 A Counter-Strike-style kill feed for tactical missions in OpenXcom and OpenXcom3D. Each kill appears in the upper-right corner with the attacker's name, the weapon they used, and the victim's name. Friendly names appear in blue, hostile names in red, and neutral names in gray.
+
+## Windows drag-and-drop install
+
+1. Download the ZIP for your existing game installation.
+   - [Classic OpenXcom for Windows x64](downloads/KillLog-1.4-classic-win64.zip?raw=1) for the SDL 1.2 build. Open the game folder containing `OpenXcom.exe`, `SDL.dll`, and `standard`.
+   - [OpenXcom3D with XPiratez HD for Windows x64](downloads/KillLog-1.4-hd3d-win64.zip?raw=1) for the combined 1.18 experimental 3 installation. Open the game folder containing `play-HD-3D.bat` and `XPiratez-HD-3D`.
+2. **Drag everything inside the ZIP into that game folder.** Merge folders when prompted.
+3. Double-click **Play Kill Log.bat**. Start or load a tactical mission to see the feed.
+
+Each ZIP includes a separate executable with Kill Log support built in. Your original executable and launcher stay in place. The new launcher uses your existing game data and profile. It enables Kill Log on first discovery. If you previously disabled the mod, you can turn it back on under **Mods**.
 
 ![A Sectoid Soldier kills Filipe Teixeira with a laser rifle. The rifle appears between the red and blue names in the upper-right corner.](screenshots/openxcom-battle.png)
 
@@ -17,21 +24,14 @@ A Counter-Strike-style kill feed for tactical missions in OpenXcom and OpenXcom3
 
 ![Two environmental deaths in XPiratez HD. A red drop marks blood loss in the first row and an orange flame marks fire in the second.](screenshots/fire-and-bleeding.png)
 
-## Compatibility and installation
+## Other installations and source builds
 
-Kill Log 1.3 requires an engine build with Kill Log support. The feed has been tested in patched classic OpenXcom and in an OpenXcom3D build running XPiratez HD. Classic OpenXcom uses the tactical map. OpenXcom3D also shows the feed in first-person view.
+If your engine already includes Kill Log support, copy the [KillLog folder](KillLog) to `mods/KillLog` in your active profile and enable it under **Mods**. Stock OpenXcom requires engine support to record casualties and draw the feed. Windows players using the ZIPs above can skip the build steps.
 
-1. **Check your engine build.** If it already includes the Kill Log patch, continue to step 2. Otherwise, follow [Building engine support](#building-engine-support) and use the rebuilt executable.
-2. Copy the [KillLog folder](KillLog) into your active user profile's `mods` directory. The resulting path should be `mods/KillLog/metadata.yml`.
-3. Launch the patched game. From the main menu, open **Mods**, enable **Kill Log**, and apply the changes.
-4. Start or load a tactical mission. The next kill, knockout, or environmental death will appear in the feed.
+To build from source, apply the patches from the root of the matching checkout with `git apply <path-to-patch>`, then follow that engine's build instructions.
 
-### Building engine support
-
-Choose the patch that matches your engine source tree. Apply it from the root of that tree with `git apply <path-to-patch>`, then rebuild using the engine's build instructions.
-
-- [Classic OpenXcom patch](patches/openxcom.patch) targets [OpenXcom commit 4a4bae5](https://github.com/OpenXcom/OpenXcom/tree/4a4bae5fa2e5a09282928e84943fc84b093e34ff).
-- [OpenXcom3D with XPiratez HD patch](patches/openxcom3d-xpiratez-hd.patch) targets the combined OpenXcom3D 1.18 experimental 3 and XPiratez HD source tree before Kill Log was added (Git tree `950569237fa2e3c8636165e7a68f803a6dc0d7ad`). This build uses its own combined source baseline, which must be obtained separately.
+- **Classic OpenXcom.** Start at [OpenXcom commit 4a4bae5](https://github.com/OpenXcom/OpenXcom/tree/4a4bae5fa2e5a09282928e84943fc84b093e34ff) and apply [openxcom.patch](patches/openxcom.patch).
+- **OpenXcom3D with XPiratez HD.** Start at [XPiratez HD engine commit ab99d4b](https://github.com/vlourie/OpenXcom/tree/ab99d4b190055f60b7d7b29c5691e8178901538b). Unzip the [combined engine baseline](patches/hd3d-baseline.zip?raw=1), apply `hd3d-baseline.patch`, then apply the [Kill Log patch](patches/openxcom3d-xpiratez-hd.patch). If you already have the combined source tree at `950569237fa2e3c8636165e7a68f803a6dc0d7ad`, apply just the Kill Log patch.
 
 The engine patches include code from OpenXcom. See the [upstream engine license](patches/COPYING).
 

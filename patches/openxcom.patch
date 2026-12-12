@@ -419,6 +419,21 @@ index 53791d2..47dcbbe 100644
    Battlescape/BriefingState.cpp
    Battlescape/Camera.cpp
    Battlescape/CannotReequipState.cpp
+diff --git a/src/Engine/Options.cpp b/src/Engine/Options.cpp
+index 9d05211..78c268d 100644
+--- a/src/Engine/Options.cpp
++++ b/src/Engine/Options.cpp
+@@ -685,8 +685,8 @@ void refreshMods()
+ 			continue;
+ 		}
+ 
+-		// not active by default
+-		std::pair<std::string, bool> newMod(i->first, false);
++		// Enable the bundled feed on first discovery; keep the player's saved choice thereafter.
++		std::pair<std::string, bool> newMod(i->first, i->first == "KillLog");
+ 		if (i->second.isMaster())
+ 		{
+ 			// it doesn't matter what order the masters are in since
 diff --git a/src/Mod/RuleInterface.cpp b/src/Mod/RuleInterface.cpp
 index e93b238..791d751 100644
 --- a/src/Mod/RuleInterface.cpp

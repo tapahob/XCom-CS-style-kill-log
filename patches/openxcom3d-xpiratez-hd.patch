@@ -408,6 +408,21 @@ index 20ff707..69cea3d 100644
    Battlescape/BattleState.cpp
    Battlescape/BriefingLightState.cpp
    Battlescape/BriefingState.cpp
+diff --git a/src/Engine/Options.cpp b/src/Engine/Options.cpp
+index 3921a48..684edac 100644
+--- a/src/Engine/Options.cpp
++++ b/src/Engine/Options.cpp
+@@ -1238,8 +1238,8 @@ void refreshMods()
+ 			continue;
+ 		}
+ 
+-		// not active by default (OpenXcom3D's own mod is: see FirstPerson::activeWhenNew)
+-		std::pair<std::string, bool> newMod(i->first, FirstPerson::activeWhenNew(i->first));
++		// Enable bundled features on first discovery; keep the player's saved choice thereafter.
++		std::pair<std::string, bool> newMod(i->first, i->first == "KillLog" || FirstPerson::activeWhenNew(i->first));
+ 		if (i->second.isMaster())
+ 		{
+ 			// it doesn't matter what order the masters are in since
 diff --git a/src/FirstPerson/FirstPersonMode.cpp b/src/FirstPerson/FirstPersonMode.cpp
 index 8fc2051..61bfb4f 100644
 --- a/src/FirstPerson/FirstPersonMode.cpp

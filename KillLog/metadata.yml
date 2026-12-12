@@ -1,4 +1,4 @@
 name: "Kill Log"
-version: "1.3"
-description: "Requires the Kill Log engine patch for OpenXcom or OpenXcom3D. See the README for installation. Weapon icons use inventory sprite colors. Environmental deaths show a cause icon and the victim."
+version: "1.4"
+description: "Requires an engine with Kill Log support. The Windows drag-and-drop package includes it. Weapon icons use inventory sprite colors. Environmental deaths show a cause icon and the victim."
 master: "*"
